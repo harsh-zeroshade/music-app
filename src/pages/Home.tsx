@@ -10,6 +10,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { useStreak } from '../contexts/StreakContext';
 import Shelf from '../components/Shelf';
+import DownloadAppButton from '../components/DownloadAppButton';
 
 const SHELVES = [
   { key: 'bollywood', title: 'Trending in Bollywood', subtitle: 'The biggest Hindi hits right now', term: 'Arijit Singh', fallback: 'bollywood hits', country: 'IN' },
@@ -84,6 +85,16 @@ export default function Home() {
           </div>
         </div>
         <Gift size={20} className="shrink-0 text-sp-green" />
+      </motion.div>
+
+      {/* ── Download App banner ────────────────────────── */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.09 }}
+        className="mt-3"
+      >
+        <DownloadAppButton variant="banner" />
       </motion.div>
 
       {/* ── Streak & badges mini-section ──────────────── */}

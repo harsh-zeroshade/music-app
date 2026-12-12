@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { Compass, Flame, Home, Library, Settings, Sparkles, TrendingUp, UserRound } from 'lucide-react';
 import { CATEGORIES } from '../lib/itunes';
 import UserChip from './UserChip';
+import DownloadAppButton from './DownloadAppButton';
 import { useAuth } from '../contexts/AuthContext';
 import { useStreak } from '../contexts/StreakContext';
 
@@ -96,8 +97,9 @@ export default function Sidebar() {
         ))}
       </div>
 
-      {/* User */}
-      <div className="border-t border-sp-700 p-4">
+      {/* Download app + User */}
+      <div className="border-t border-sp-700 p-4 space-y-3">
+        <DownloadAppButton variant="sidebar" />
         <UserChip />
       </div>
     </aside>

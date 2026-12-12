@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Compass, Flame, Home, Library, Settings, Sparkles, UserRound } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useStreak } from '../contexts/StreakContext';
+import DownloadAppButton from './DownloadAppButton';
 
 export default function BottomNav() {
   const { user } = useAuth();
@@ -23,7 +24,10 @@ export default function BottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-sp-700 bg-sp-black/97 backdrop-blur-xl md:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      {/* Streak bar at top of nav */}
+      {/* Download app pill */}
+      <DownloadAppButton variant="pill" />
+
+      {/* Streak bar */}
       {streak > 0 && (
         <div className="flex items-center justify-center gap-1.5 border-b border-sp-700 py-1">
           <Flame size={12} className="text-orange-400" />
