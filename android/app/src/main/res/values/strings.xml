@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Musium</string>
+    <string name="title_activity_main">Musium</string>
+    <string name="package_name">app.musium.music</string>
+    <string name="custom_url_scheme">app.musium.music</string>
+</resources>
