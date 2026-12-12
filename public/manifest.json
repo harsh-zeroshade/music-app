@@ -1,43 +1,81 @@
 {
   "name": "Musium",
   "short_name": "Musium",
-  "description": "Free music streaming for South Asia. No ads, no premium.",
+  "description": "Free music streaming for South Asia. No ads, no premium. Stream Bollywood, Hollywood and Pakistani hits.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#0a0a0a",
   "theme_color": "#CF0F47",
   "orientation": "portrait-primary",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["music", "entertainment"],
   "icons": [
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
-  "categories": ["music", "entertainment"],
-  "screenshots": [],
   "shortcuts": [
     {
       "name": "Search Music",
+      "short_name": "Search",
       "url": "/#/search",
-      "description": "Search for any song"
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "For You",
+      "short_name": "For You",
       "url": "/#/for-you",
-      "description": "Personalised feed"
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Trending",
+      "short_name": "Trending",
       "url": "/#/trending",
-      "description": "What's hot right now"
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }
-  ]
+  ],
+  "screenshots": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Musium home screen"
+    }
+  ],
+  "prefer_related_applications": false
 }

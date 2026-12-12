@@ -5,10 +5,15 @@
  */
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Share2, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Share2, Check, Music2, Flame, Zap, Crown, Headphones, Star, Moon, Sunrise, Trophy } from 'lucide-react';
+import type { LucideProps } from 'lucide-react';
 import { useLibrary } from '../contexts/LibraryContext';
 import { useStreak } from '../contexts/StreakContext';
 import { useAuth } from '../contexts/AuthContext';
+
+const BADGE_ICONS: Record<string, React.FC<LucideProps>> = {
+  Music2, Flame, Zap, Crown, Headphones, Star, Moon, Sunrise,
+};
 
 interface Slide {
   id: string;
@@ -28,8 +33,8 @@ export default function Wrapped() {
   const year = new Date().getFullYear();
 
   // Build top artists from liked songs
-  const artistCounts = likes.reduce<Record<string, number>>((acc, row) => {
-    acc[row.track.artist] = (acc[row.track.artist] || 0) + 1;
+  const artistCounts = likes.reduce<Record<string, number>>((acc, track) => {
+    acc[track.artist] = (acc[track.artist] || 0) + 1;
     return acc;
   }, {});
   const topArtists = Object.entries(artistCounts)
@@ -48,16 +53,16 @@ export default function Wrapped() {
           <motion.div
             initial={{ scale: 0 }} animate={{ scale: 1 }}
             transition={{ type: 'spring', delay: 0.2 }}
-            className="text-7xl"
+            className="grid h-20 w-20 place-items-center rounded-3xl bg-sp-green/20"
           >
-            🎵
+            <Music2 size={40} className="text-sp-green" />
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
             <p className="text-sm font-black uppercase tracking-widest text-sp-green mb-2">Your {year} in Music</p>
             <h1 className="font-display text-5xl font-black text-white leading-tight">
               {name}'s<br />Wrapped
             </h1>
-            <p className="mt-4 text-sp-sub text-sm">Swipe to see your year →</p>
+            <p className="mt-4 text-sp-sub text-sm">Swipe to see your year</p>
           </motion.div>
         </div>
       ),
@@ -101,16 +106,16 @@ export default function Wrapped() {
           <motion.div
             initial={{ scale: 0 }} animate={{ scale: 1 }}
             transition={{ type: 'spring', delay: 0.1 }}
-            className="text-7xl"
+            className="grid h-20 w-20 place-items-center rounded-3xl bg-orange-500/20"
           >
-            🔥
+            <Flame size={40} className="text-orange-400" />
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
             <p className="text-sm font-black uppercase tracking-widest text-orange-400 mb-2">Your Best Streak</p>
             <span className="font-display text-8xl font-black text-white">{streak}</span>
             <p className="text-orange-300 font-bold">days in a row</p>
             <p className="mt-3 text-sp-sub text-sm">
-              {streak >= 30 ? '👑 Legend status unlocked!' : streak >= 7 ? '💫 Week warrior!' : '🎯 Keep the fire going!'}
+              {streak >= 30 ? 'Legend status unlocked!' : streak >= 7 ? 'Week warrior!' : 'Keep the fire going!'}
             </p>
           </motion.div>
         </div>
@@ -157,17 +162,17 @@ export default function Wrapped() {
             Songs You Loved
           </motion.p>
           <div className="flex flex-col gap-3 w-full max-w-xs">
-            {topLiked.length > 0 ? topLiked.map((row, i) => (
+            {topLiked.length > 0 ? topLiked.map((track, i) => (
               <motion.div
-                key={row.id}
+                key={track.id}
                 initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.1 + i * 0.12 }}
                 className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-left backdrop-blur"
               >
-                <img src={row.track.artwork} alt="" className="h-11 w-11 rounded-xl object-cover" />
+                <img src={track.artwork} alt="" className="h-11 w-11 rounded-xl object-cover" />
                 <div className="min-w-0">
-                  <p className="truncate font-black text-white text-sm">{row.track.title}</p>
-                  <p className="truncate text-xs text-rose-300">{row.track.artist}</p>
+                  <p className="truncate font-black text-white text-sm">{track.title}</p>
+                  <p className="truncate text-xs text-rose-300">{track.artist}</p>
                 </div>
               </motion.div>
             )) : (
@@ -178,7 +183,7 @@ export default function Wrapped() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
             className="text-sp-sub text-xs"
           >
-            {likes.length} songs liked total ❤️
+            {likes.length} songs liked total
           </motion.p>
         </div>
       ),
@@ -195,20 +200,25 @@ export default function Wrapped() {
             Badges Earned
           </motion.p>
           <div className="grid grid-cols-3 gap-3">
-            {unlockedBadges.slice(0, 6).map((b, i) => (
-              <motion.div
-                key={b.id}
-                initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', delay: 0.1 + i * 0.08 }}
-                className="flex flex-col items-center gap-1 rounded-2xl bg-white/10 py-3 px-2 backdrop-blur"
-              >
-                <span className="text-3xl">{b.emoji}</span>
-                <p className="text-[10px] font-black text-white">{b.label}</p>
-              </motion.div>
-            ))}
+            {unlockedBadges.slice(0, 6).map((b, i) => {
+              const Icon = BADGE_ICONS[b.iconId] ?? Music2;
+              return (
+                <motion.div
+                  key={b.id}
+                  initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: 'spring', delay: 0.1 + i * 0.08 }}
+                  className="flex flex-col items-center gap-1.5 rounded-2xl bg-white/10 py-3 px-2 backdrop-blur"
+                >
+                  <div className="grid h-9 w-9 place-items-center rounded-xl bg-sp-green/20">
+                    <Icon size={18} className="text-sp-green" />
+                  </div>
+                  <p className="text-[10px] font-black text-white text-center leading-tight">{b.label}</p>
+                </motion.div>
+              );
+            })}
           </div>
           {unlockedBadges.length === 0 && (
-            <p className="text-sp-sub text-sm">Keep listening to unlock badges! 🏆</p>
+            <p className="text-sp-sub text-sm">Keep listening to unlock badges!</p>
           )}
         </div>
       ),
@@ -221,9 +231,9 @@ export default function Wrapped() {
           <motion.div
             initial={{ scale: 0 }} animate={{ scale: 1 }}
             transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
-            className="text-7xl"
+            className="grid h-20 w-20 place-items-center rounded-3xl bg-sp-green/20"
           >
-            🎊
+            <Trophy size={40} className="text-sp-green" />
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
             <h2 className="font-display text-4xl font-black text-white">That's a wrap!</h2>
