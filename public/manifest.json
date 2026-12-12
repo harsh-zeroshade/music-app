@@ -1,0 +1,43 @@
+{
+  "name": "Musium",
+  "short_name": "Musium",
+  "description": "Free music streaming for South Asia. No ads, no premium.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#CF0F47",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["music", "entertainment"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Search Music",
+      "url": "/#/search",
+      "description": "Search for any song"
+    },
+    {
+      "name": "For You",
+      "url": "/#/for-you",
+      "description": "Personalised feed"
+    },
+    {
+      "name": "Trending",
+      "url": "/#/trending",
+      "description": "What's hot right now"
+    }
+  ]
+}
